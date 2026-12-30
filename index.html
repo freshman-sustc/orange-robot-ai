@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10233e">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>橘子和机器人的 AI 奇遇记 · 海湾放映室</title>
+<meta name="description" content="跟橘子和机器人在海湾放映室看 100 集原创 AI 科普动画。每集 90 秒，从机器学习到声音侦探，边看故事边做实验。">
+<link rel="canonical" href="https://freshman-sustc.github.io/orange-robot-ai/">
+<meta property="og:url" content="https://freshman-sustc.github.io/orange-robot-ai/">
+<meta property="og:image:alt" content="橘子和机器人坐在海湾的灯串下，捧着爆米花看电影。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="橘子和机器人的 AI 奇遇记 · 海湾放映室">
+<meta property="og:description" content="6 季，100 集，每集 90 秒。和橘子、机器人一起看动画，动手做 AI 实验。">
+<meta property="og:image" content="https://freshman-sustc.github.io/orange-robot-ai/art/bay.webp">
+<link rel="icon" type="image/png" href="art/orange.png">
+<link rel="apple-touch-icon" href="art/orange.png">
+<link rel="preload" href="art/display.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="catalog.js">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a href="#main" id="skip">跳到主要内容</a>
+<header class="mast" id="top">
+  <div class="shell mast-in">
+    <a class="brand" href="#home" aria-label="海湾放映室首页"><img src="art/orange.png" width="48" height="44" alt="">海湾放映室</a>
+    <nav id="nav" aria-label="主导航">
+      <a href="#home" data-area="home"><i data-symbol="home"></i>首页</a>
+      <a href="#library" data-area="library"><i data-symbol="film"></i>全部动画</a>
+      <a href="#labs" data-area="labs"><i data-symbol="flask"></i>互动实验</a>
+      <a href="#saved" data-area="saved"><i data-symbol="heart"></i>我的收藏</a>
+    </nav>
+    <div class="head-tools">
+      <form id="search" role="search" autocomplete="off">
+        <button type="submit" aria-label="搜索" title="搜索"><i data-symbol="search"></i></button>
+        <input type="search" id="q" maxlength="75" placeholder="搜片名、知识点或集号" aria-label="搜索片名、知识点、实验或集号" enterkeyhint="search" spellcheck="false">
+        <button type="button" id="clearq" aria-label="清除搜索" hidden><i data-symbol="x"></i></button>
+      </form>
+      <a class="hist-link" href="#history" data-area="history" aria-label="观看记录" title="观看记录"><i data-symbol="history"></i></a>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <noscript>请在浏览器中开启 JavaScript，观看全部动画和互动实验。</noscript>
+</main>
+<footer id="foot">
+  <div class="shell foot-in">
+    <div><img src="art/orange.png" alt="" width="32" height="30"><b>橘子和机器人的 AI 奇遇记</b></div>
+    <div class="foot-links">
+      <a href="#history">观看记录</a>
+      <button type="button" data-action="about">关于放映室</button>
+      <a href="https://github.com/freshman-sustc/orange-robot-ai-macos/releases/tag/v1.0.0" rel="noopener noreferrer" target="_blank">Mac 离线版</a>
+    </div>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<script type="module" src="boot.js"></script>
+</body>
+</html>

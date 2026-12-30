@@ -18,6 +18,5 @@
 - 在手机或电脑浏览器中打开[第一集](https://freshman-sustc.github.io/orange-robot-ai/#watch/K01)，选择播放即可观看。网页版采用 720p 画面和原版音轨。
 - 在播放器的「逐句稿」里点一句台词，画面就会跳到对应位置。部分故事可以开启「提问时暂停」。
 - 观看进度、收藏和实验记录保存在当前浏览器中。清理站点数据后，这些记录可能丢失。
-- 需要在 Mac 上离线观看时，可以前往[原版下载页](https://github.com/freshman-sustc/orange-robot-ai-macos/releases/tag/v1.0.0)。
 
 展示字体的授权说明见 [OFL.txt](art/OFL.txt)。

@@ -231,7 +231,10 @@ export function openActivity(c){
  function mount(){
    clearTimeout(timer);
    wait.hidden=false;wait.innerHTML='<span>正在打开实验…</span>';
-   desk.src='labs/'+f.s+'.html?n='+f.n+'&auto='+Number(state.auto);
+   // Keep each season at a single HTTP cache key even when switching experiments.
+   const target='labs/'+f.s+'.html#n='+f.n+'&auto='+Number(state.auto);
+   if(desk.getAttribute('src')===target)desk.src='about:blank';
+   desk.src=target;
    timer=setTimeout(()=>{
     if(ready)return;
     wait.innerHTML='<p>实验资源仍在加载。网络较慢时，请稍候或重试。</p><div><button class="primary">重新加载</button> <a class="soft" href="'+url(f)+'">先看本集</a></div>';

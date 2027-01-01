@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>海湾放映室 · 找回影片</title>
+<link rel="icon" href="/orange-robot-ai/art/orange.png">
+<link rel="stylesheet" href="/orange-robot-ai/style.css">
+<style>
+main.shell{display:grid;justify-items:start;align-content:center;gap:1.2rem;max-width:42rem;padding-block:3rem}
+h1{font-size:clamp(1.6rem,4vw,2.3rem)}
+video{width:100%;border-radius:16px;background:var(--navy)}
+</style>
+</head>
+<body>
+<main class="shell">
+  <a class="brand" href="/orange-robot-ai/"><img src="/orange-robot-ai/art/orange.png" alt="" width="48" height="44">海湾放映室</a>
+  <h1>这里没有找到影片</h1>
+  <p>可以到放映室按片名或集号查找。</p>
+  <video controls playsinline hidden preload="metadata" aria-label="海湾点播台短片"></video>
+  <a class="primary" id="open" href="/orange-robot-ai/#library">浏览全部动画</a>
+</main>
+<script>
+const film=/^\/orange-robot-ai\/films\/(K(?:0[1-9]|[1-4]\d|50)|S0[1-5]E(?:0[1-9]|10))\.mp4$/.exec(location.pathname);
+const clip=/^\/orange-robot-ai\/extras\/(00[1-9]|0[1-9]\d|100)\.mp4$/.exec(location.pathname);
+const link=document.querySelector('#open');
+if(film){
+  const at=/^#t=(\d+(?:\.\d+)?)/.exec(location.hash);
+  link.href='/orange-robot-ai/#watch/'+film[1]+(at?'?t='+Math.min(89.8,Number(at[1])):'');
+  link.textContent='播放本集';
+  document.querySelector('h1').textContent='正在打开影片';
+  document.querySelector('p').textContent='如果没有自动跳转，请点击下方按钮。';
+  location.replace(link.href);
+}else if(clip){
+  const v=document.querySelector('video');
+  document.querySelector('h1').textContent='海湾点播台 · '+clip[1]+' 号';
+  document.querySelector('p').textContent='这是一段 6 秒的无声预览。去第四季的互动实验里，试试自己安排今天的片单。';
+  v.poster='/orange-robot-ai/extras/'+clip[1]+'.jpg';
+  v.src='https://github.com/freshman-sustc/orange-robot-ai/releases/download/Extras/'+clip[1]+'.mp4';
+  v.hidden=false;
+  link.href='/orange-robot-ai/#lab/S04E01';
+  link.textContent='去海湾点播台';
+}
+</script>
+</body>
+</html>

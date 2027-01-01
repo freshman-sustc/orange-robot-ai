@@ -1,6 +1,6 @@
 import {films,seasons,units} from './catalog.js';
 import {icon} from './icons.js';
-import {startPlayer, openActivity} from './viewer.js';
+import {startPlayer, openActivity} from './viewer.js?media=1';
 const $=s=>document.querySelector(s);
 const all=s=>[...document.querySelectorAll(s)];
 const main=$('#main'),input=$('#q'),search=$('#search'),clear=$('#clearq'),sheet=$('#sheet');

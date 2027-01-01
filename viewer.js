@@ -10,6 +10,8 @@ function head(c,mode){
 function dimError(text){
  return '<p class="error-note">'+text+'</p>';
 }
+const releaseBase='https://github.com/freshman-sustc/orange-robot-ai/releases/download/';
+
 export function startPlayer(c){
  const {f,films,state,main,icon,escapeText:e,pad,time,url,change,save,args,resume,watched,playOnNext,label,seasons}=c;
  const previous=films[f.rank-2],next=films[f.rank];
@@ -134,7 +136,9 @@ export function startPlayer(c){
    v.play()?.catch(err=>{if(!disposed&&n===attempt&&err.name!=='AbortError'&&!v.error)show('paused')})
  }
  function load(){
-   firstSeek=true;over.hidden=true;v.src='films/'+f.code+'.mp4';v.load();
+   firstSeek=true;over.hidden=true;
+   v.src=releaseBase+'Season-'+pad(f.s)+'/'+f.code+'.mp4';
+   v.load();
    v.defaultPlaybackRate=state.rate;v.playbackRate=state.rate;
    if(manual)play()
  }
@@ -232,7 +236,8 @@ export function openActivity(c){
    clearTimeout(timer);
    wait.hidden=false;wait.innerHTML='<span>正在打开实验…</span>';
    // Keep each season at a single HTTP cache key even when switching experiments.
-   const target='labs/'+f.s+'.html#n='+f.n+'&auto='+Number(state.auto);
+   const rev=(f.s===3||f.s===4)?'?media=1':'';
+   const target='labs/'+f.s+'.html'+rev+'#n='+f.n+'&auto='+Number(state.auto);
    if(desk.getAttribute('src')===target)desk.src='about:blank';
    desk.src=target;
    timer=setTimeout(()=>{
